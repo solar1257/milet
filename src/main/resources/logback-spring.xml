@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Console Appender: 콘솔에 로그를 출력합니다. -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File Appender: 로그를 파일로 저장합니다. -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>./logs/app.log</file> <!-- 로그 파일 경로와 이름 -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- 하루에 한 번씩 파일을 롤링하고, 파일 이름에 날짜를 붙입니다. -->
+            <fileNamePattern>./logs/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory> <!-- 최대 30일치 로그 파일을 보관합니다. -->
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Root Logger: 기본 로깅 레벨과 appender를 설정합니다. -->
+    <!-- 모든 로그는 CONSOLE과 FILE appender를 통해 출력됩니다. -->
+    <root level="info">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+    <!-- 특정 패키지의 로깅 레벨을 debug로 설정합니다. -->
+    <!-- 예를 들어, com.example 패키지 내의 모든 클래스 로그는 DEBUG 레벨로 출력됩니다. -->
+    <logger name="com.example" level="debug" />
+
+</configuration>

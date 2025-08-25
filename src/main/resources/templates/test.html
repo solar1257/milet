@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	I looking for her that she is working in IT Infra of DB Hitek.<br>
+	Her age is 28.<br><br>
+	
+	<ul>
+        <li th:each="item : ${list}">
+            <span th:text="${item.id}"/>
+        </li>
+    </ul>
+	 
+</body>
+</html>

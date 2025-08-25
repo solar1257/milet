@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.milet.mapper.LoginMapper">
+    
+    <insert id="insertUser" parameterType="com.example.milet.util.miletMap">
+        INSERT INTO TB_USER
+        (
+	        USER_ID,
+			PASSWORD,
+			NAME,
+			GENDER,
+			AGE,
+			EMAIL,
+			STATUS,
+			LOCATION,
+			ROLE,
+			JOIN_DATE,
+			IP_ADDR,
+			MAIL_RECEIVE_YN,
+			CREATED_AT,
+			UPDATED_AT
+        )
+        VALUES
+        (
+	        #{userId},
+			#{password},
+			#{name},
+			#{gender},
+			#{age},
+			#{email},
+			'A',
+			#{location},
+			'USER',
+			SYSDATE,
+			'',
+			'Y',
+			SYSDATE,
+			SYSDATE       
+        )
+    </insert>
+    
+</mapper> 
