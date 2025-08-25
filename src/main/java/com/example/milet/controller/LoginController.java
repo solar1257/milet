@@ -21,7 +21,7 @@ public class LoginController {
 	
 	@PostMapping("/Login.do")
 	public String Login(Model model, @RequestBody Map<String, Object> param) {
-		LOGGER.debug("ㅇㅇㅋㅅ");
+		LOGGER.debug("ㅇㅇㅋㅅ ㅇㅌ");
 
 		loginService.insertUser(param);
 	    
